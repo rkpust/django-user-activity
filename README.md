@@ -11,6 +11,7 @@ A reusable Django app for tracking user activity on web application. This app lo
 - Easily integrates into any Django project.
 - Admin interface for easy viewing and management of activity data.
 - Reusable and customizable.
+- Blacklist tracking of users or path prefixes to only track relevant information.
 
 ## Requirements
 
@@ -69,12 +70,10 @@ MIDDLEWARE = [
 
 Run migrations to set up the necessary database tables:
 ```python
-    python manage.py makemigrations
     python manage.py migrate
 ```
-Or, you can run these commands for further clarification.
+Or, you can run this command for further clarification.
 ```python
-    python manage.py makemigrations activity
     python manage.py migrate activity 0001
 ```
 
@@ -94,6 +93,14 @@ The `Activity` model contains the following fields:
   `user_agent`: The user_agent tells you the information of users browser, os etc information. <br>
 
   `timestamp`: The timestamp when the action occurred.
+
+## Blacklist
+Set either setting in `settings.py` to skip logging for certain requests. Both are optional and default to an empty list.
+
+```python
+ACTIVITY_USER_BLACKLIST = ['admin']           # skip requests from these users (matched on USERNAME_FIELD)
+ACTIVITY_PATH_PREFIX_BLACKLIST = ['/admin/']  # skip requests whose path starts with these prefixes
+```
 
 ## Admin Interface
 You can view, filter, and search user activity data in the Django Admin Interface by visiting `/admin` path. Here, you will see `Activities` option in the left side. You will
